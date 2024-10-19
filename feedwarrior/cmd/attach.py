@@ -67,6 +67,6 @@ def execute(config, feed, args):
     fp = os.path.realpath(args.file)
     attachment = from_file(m, fp)
     
-    entry = from_multipart(attachment)
+    entry = from_multipart(attachment, entry_uuid=args.entry)
     compress = fm == 'gzip'
     fa.put(args.entry, entry, replace=True, compress=compress)

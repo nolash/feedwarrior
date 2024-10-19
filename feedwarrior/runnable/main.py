@@ -89,7 +89,7 @@ def main():
     cmd_mod = None
     if args.command == None or matches_part('show', args.command):
         if feed_current == None:
-            sys.stderr.write('plesae speficy a feed for showing\n')
+            sys.stderr.write('please specify a feed for showing\n')
             sys.exit(1)
         feed_current = feedwarrior.load_feed(config.data_dir, feed_current.uuid)
         cmd_mod = cmd_show

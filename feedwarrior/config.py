@@ -25,14 +25,16 @@ class config:
         config_paths += BaseDirectory.load_config_paths('feedwarrior')
 
         if filename != None:
-            for p in config_paths:
-                config_path = os.path.join(p, filename)
+            #for p in config_paths:
+            for config_path in config_paths:
+                #config_path = os.path.join(p, filename)
                 r = cp.read(config_path)
                 if len(r) == 0:
                     logg.warning("config file in path {} not found".format(config_path))
                     continue
 
-                logg.info('successfully read config {}'.format(p))
+                #logg.info('successfully read config {}'.format(p))
+                logg.info('successfully read config {}'.format(config_path))
                 config_loaded = True
 
         if cp.has_option('FEEDWARRIOR', 'datadir'):

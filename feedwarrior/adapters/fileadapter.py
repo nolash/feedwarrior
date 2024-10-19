@@ -51,7 +51,7 @@ class fileadapter:
         typ = 'plain'
         if entry_path[-3:] == '.gz':
             entry_path = entry_path[:-3]
-        logg.debug('etnry {}'.format(entry_path))
+        logg.debug('entry {}'.format(entry_path))
         try:
             f = self.get_raw_fp(entry_path)
         except FileNotFoundError:

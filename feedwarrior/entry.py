@@ -109,7 +109,7 @@ def from_multipart_file(filename, hashers=defaulthashers):
     return from_multipart(m, hashers)
 
 
-def from_multipart(m, hashers=defaulthashers):
+def from_multipart(m, hashers=defaulthashers, entry_uuid=None):
     if not m.is_multipart():
         raise NotMultipartError('not a MIME multipart message')
 
@@ -143,10 +143,13 @@ def from_multipart(m, hashers=defaulthashers):
 
         i += 1
 
+    uu = entry_uuid
+    # TODO: the uuid handling here makes no sense
     for h in htops:
         hasher = hparts[h.name]
         msum = hasher.digest()
-        uu = uuid.UUID(bytes=msum[:16])
+        if uu == None:
+            uu = uuid.UUID(bytes=msum[:16])
         #m.add_header('X-FEEDWARRIOR-HASH', htop.name)
         header_key = 'X-FEEDWARRIOR-{}'.format(h.name.upper())
         m.add_header(header_key, base64.encodebytes(msum).decode('ascii'))
@@ -156,4 +159,3 @@ def from_multipart(m, hashers=defaulthashers):
         logg.info('subject not specified, using uuid {}'.format(subject))
 
     return entry(uu, m)
-
