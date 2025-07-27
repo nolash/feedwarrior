@@ -1,3 +1,7 @@
+* 0.5.8
+	- Prevent UUID from changing when attaching to event.
+* 0.5.7
+	- Add auto-convert from non-mime to mime content.
 * 0.5.6
 	- Add long description for pypi 
 * 0.5.5
