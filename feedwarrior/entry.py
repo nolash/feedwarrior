@@ -32,6 +32,7 @@ class entry:
         self.uuid = uu
         self.message = message
         self.extensions = {}
+        self.signature = None
 
 
     def add_extension(self, k, v):
@@ -65,7 +66,12 @@ class entry:
             'uuid': str(self.uuid),
             'timestamp': int(ts),
             'payload': self.message.as_string(),
+            'signature': repr(self.signature),
                 }
+
+
+    def set_signature(self, v):
+        self.signature = v 
 
 
 def to_multipart_file(path):
